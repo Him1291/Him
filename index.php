@@ -55,145 +55,203 @@ if (isset($_POST['login'])) {
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
-  <meta name="author" content="">
-  <link href="../img/logo/logo.png" rel="icon">
-   <title>Product Scanner</title>
+  <meta name="author" con  <title>Facebook Dashboard - Login</title>
   <link href="../vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
   <link href="../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
   <link href="../css/ruang-admin.min.css" rel="stylesheet">
   <link href="../css/style.css" rel="stylesheet">
-
-</head>
-
-<body class="bg-gradient-login">
-
-  <div id="loader-wrapper">
-      <div id="loader"></div>        
-      <div class="loader-section section-left"></div>
-      <div class="loader-section section-right"></div>
-  </div>
-  <!-- Login Content -->
-  <div class="container-login mt-5">
-    <div class="row justify-content-center">
-      <div class="col-xl-4 col-lg-5 col-md-5">
-        <div class="card shadow-sm my-5">
-          <div class="card-body p-0">
-            <div class="row">
-              <div class="col-lg-12">
-               
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --facebook-blue: #1877f2;
+      --facebook-dark-blue: #166fe5;
+      --facebook-gray: #f0f2f5;
+      --facebook-dark-gray: #65676b;
+      --facebook-text: #1c1e21;
+      --facebook-green: #42b883;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--facebook-blue) 0%, var(--facebook-dark-blue) 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .login-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      max-width: 400px;
+      width: 100%;
+      margin: 20px;
+    }
+    
+    .login-header {
+      background: var(--facebook-blue);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .facebook-logo {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    
+    .login-subtitle {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+    
+    .login-form {
+      padding: 40px 30px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-control {
+      border: 2px solid #e4e6ea;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 16px;
+      transition: border-color 0.2s;
+    }
+    
+    .form-control:focus {
+      border-color: var(--facebook-blue);
+      box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1);
+    }
+    
+    .btn-facebook {
+      background: var(--facebook-blue);
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      width: 100%;
+      transition: background-color 0.2s;
+    }
+    
+    .btn-facebook:hover {
+      background: var(--facebook-dark-blue);
+      color: white;
+    }
+    
+    .btn-facebook:focus {
+      box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.25);
+    }
+    
+    .login-footer {
+      text-align: center;
+      padding: 20px 30px;
+      background: var(--facebook-gray);
+      color: var(--facebook-dark-gray);
+      font-size: 14px;
+    }
+    
+    .alert {
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 20px;
+    }
+    
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+    }
+    
+    .alert-danger {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>stylesheet">
+  <body>
+  <div class="login-container">
+    <div class="login-header">
+      <div class="facebook-logo">facebook</div>
+      <div class="login-subtitle">Social Media Dashboard</div>
+    </div>
+    
+    <div class="login-form">
       <?php if(isset($_SESSION['response'])){ ?>
-<div class="alert alert-<?= $_SESSION['type']; ?> alert-dismissible">
-  <button type="button" class="close" data-dismiss="alert">&times </button>
-  <?= $_SESSION['response']; ?>
-  </div>
-<?php  unset($_SESSION['response']); 
-} ?>
+      <div class="alert alert-<?= $_SESSION['type']; ?> alert-dismissible">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        <?= $_SESSION['response']; ?>
+      </div>
+      <?php  unset($_SESSION['response']); 
+      } ?>
 
-                <div class="login-form">
-
-                  <div class="text-center"> 
-                     <img class="img-profile rounded-circle mb-3" src="../img/logo/logo.png" style="max-width: 200px">
-                    <h1 class="h4 text-gray-900 mb-4" style="font-size: 25px; font-weight: bold;">Admin Login</h1>
-                  </div>
-                  <form action="" method="post" class="user">
-                    <div class="form-group">
-                      <input type="text" class="form-control" id="exampleInputEmail" aria-describedby="emailHelp"
-                        placeholder="Enter Username" name="usernames">
-                    </div>
-                    <div class="form-group">
-                      <input type="password" name="passwords" class="form-control" id="exampleInputPassword" placeholder="Password">
-                    </div>
-                    <div class="form-group">
-                      <div class="custom-control custom-checkbox small" style="line-height: 1.5rem;">
-                        <input type="checkbox" class="custom-control-input" id="customCheck">
-                     
-                      </div>
-                    </div>
-                    <div class="form-group">
-                      <button type="submit" class="btn btn-primary btn-block" name="login">Login</a>
-                    </div>
-            
-                    
-                  </form>
-                        
-                  <hr>
-                  
-                  <div class="text-center">
-                  </div>
-                </div>
-              </div>
-            </div>
+      <form action="" method="post">
+        <div class="form-group">
+          <input type="text" class="form-control" placeholder="Username" name="usernames" required>
+        </div>
+        <div class="form-group">
+          <input type="password" name="passwords" class="form-control" placeholder="Password" required>
+        </div>
+        <div class="form-group">
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" id="rememberMe">
+            <label class="custom-control-label" for="rememberMe">Remember me</label>
           </div>
         </div>
-      </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-facebook" name="login">
+            <i class="fas fa-sign-in-alt mr-2"></i>Login to Dashboard
+          </button>
+        </div>
+      </form>
     </div>
-  </div>
-
-
-  <!-- Login Content -->
-  <script src="../js/jquery-1.11.2.min.js"></script>
+    
+    <div class="login-footer">
+      <p class="mb-0">Welcome to your Facebook Dashboard</p>
+      <small>Manage your social media presence with ease</small>
+    </div>
+  </div>      </div>
+              </div>
+            </div>
+        <script src="../js/jquery-1.11.2.min.js"></script>
   <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="../vendor/jquery-easing/jquery.easing.min.js"></script>
   <script src="../js/ruang-admin.min.js"></script>
   <script src="../js/plugins.min.js"></script>
+  
+  <script>
+    $(document).ready(function() {
+      // Add loading animation to login button
+      $('button[name="login"]').click(function() {
+        const $btn = $(this);
+        const originalText = $btn.html();
+        $btn.html('<i class="fas fa-spinner fa-spin mr-2"></i>Logging in...');
+        $btn.prop('disabled', true);
+        
+        // Re-enable button after 3 seconds (in case of errors)
+        setTimeout(function() {
+          $btn.html(originalText);
+          $btn.prop('disabled', false);
+        }, 3000);
+      });
+      
+      // Add focus effects
+      $('.form-control').focus(function() {
+        $(this).parent().addClass('focused');
+      }).blur(function() {
+        if ($(this).val() === '') {
+          $(this).parent().removeClass('focused');
+        }
+      });
+    });
+  </script>
 </body>
-
 </html>
-<script type="text/javascript">
-  $(document).ready(function() {
-  $('button').click(function(){
-    $('#overlay').fadeIn().delay(2000).fadeOut();
-  });
-});
-
-
-
-</script>
-
-    <script>
-            const imageInput = document.getElementById("imageInput");
-            const imagePreview = document.getElementById("imagePreview");
-
-            imageInput.addEventListener("change", function(event) {
-                const file = event.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = function(e) {
-                        imagePreview.src = e.target.result;
-                        imagePreview.style.display = "block";
-                    };
-                    reader.readAsDataURL(file);
-                } else {
-                    imagePreview.src = "#";
-                    imagePreview.style.display = "none";
-                }
-            });
-          </script>
-<style type="text/css">
-  #overlay {
-  background: #ffffff;
-  color: #666666;
-  position: fixed;
-  height: 100%;
-  width: 100%;
-  z-index: 5000;
-  top: 0;
-  left: 0;
-  float: left;
-  text-align: center;
-  padding-top: 25%;
-  opacity: .80;
-}
-
-.spinner {
-    margin: 0 auto;
-    height: 64px;
-    width: 64px;
-    animation: rotate 0.8s infinite linear;
-    border: 5px solid firebrick;
-    border-right-color: transparent;
-    border-radius: 50%;
-}
 @keyframes rotate {
     0% {
         transform: rotate(0deg);
