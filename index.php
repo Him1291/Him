@@ -1,205 +1,180 @@
-<?php include '../connection.php';
+<?php
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/db.php';
 
-
-
-if (isset($_POST['login'])) {
-
-
-  $users = $_POST['usernames'];
-  $passs = $_POST['passwords'];
-
-
-      $sqls = "SELECT * FROM users WHERE username = '$users'";
-      $stmts = $conn->prepare($sqls);
-      $stmts->execute();
-      $results = $stmts->get_result();
-      $rows = $results->fetch_assoc();  
-
-      session_regenerate_id();
-      $_SESSION['username'] = @$rows['username'];
-      $_SESSION['fullname'] = @$rows['fullname'];
-
-      session_write_close();
-
-      if (empty($users) || empty($passs)) {
-  
-        echo '<script>alert("Type Username and Password!")</script>';
-    
-     }else{
-        if (@$rows['password'] == $passs || @$rows['position'] == 'Admin') {
-       
-          header("Location: dashboard.php");
-          $_SESSION['response']="Welcome Admin Successfully";
-          $_SESSION['type']="success";
-
-      }else{
-
-          $_SESSION['response']="Incorrect Credentials";
-    $_SESSION['type']="danger";
-      }
-     }
-
-
+if (!isset($_SESSION)) session_start();
+if (!isset($_SESSION['name'])) {
+    header('Location: ../login.php');
+    exit();
 }
 
-
- ?>
-
-
+$username = htmlspecialchars($_SESSION['name']);
+?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMP'D Concerts</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
 
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link href="../img/logo/logo.png" rel="icon">
-   <title>Product Scanner</title>
-  <link href="../vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-  <link href="../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
-  <link href="../css/ruang-admin.min.css" rel="stylesheet">
-  <link href="../css/style.css" rel="stylesheet">
-
-</head>
-
-<body class="bg-gradient-login">
-
-  <div id="loader-wrapper">
-      <div id="loader"></div>        
-      <div class="loader-section section-left"></div>
-      <div class="loader-section section-right"></div>
-  </div>
-  <!-- Login Content -->
-  <div class="container-login mt-5">
-    <div class="row justify-content-center">
-      <div class="col-xl-4 col-lg-5 col-md-5">
-        <div class="card shadow-sm my-5">
-          <div class="card-body p-0">
-            <div class="row">
-              <div class="col-lg-12">
-               
-      <?php if(isset($_SESSION['response'])){ ?>
-<div class="alert alert-<?= $_SESSION['type']; ?> alert-dismissible">
-  <button type="button" class="close" data-dismiss="alert">&times </button>
-  <?= $_SESSION['response']; ?>
-  </div>
-<?php  unset($_SESSION['response']); 
-} ?>
-
-                <div class="login-form">
-
-                  <div class="text-center"> 
-                     <img class="img-profile rounded-circle mb-3" src="../img/logo/logo.png" style="max-width: 200px">
-                    <h1 class="h4 text-gray-900 mb-4" style="font-size: 25px; font-weight: bold;">Admin Login</h1>
-                  </div>
-                  <form action="" method="post" class="user">
-                    <div class="form-group">
-                      <input type="text" class="form-control" id="exampleInputEmail" aria-describedby="emailHelp"
-                        placeholder="Enter Username" name="usernames">
-                    </div>
-                    <div class="form-group">
-                      <input type="password" name="passwords" class="form-control" id="exampleInputPassword" placeholder="Password">
-                    </div>
-                    <div class="form-group">
-                      <div class="custom-control custom-checkbox small" style="line-height: 1.5rem;">
-                        <input type="checkbox" class="custom-control-input" id="customCheck">
-                     
-                      </div>
-                    </div>
-                    <div class="form-group">
-                      <button type="submit" class="btn btn-primary btn-block" name="login">Login</a>
-                    </div>
-            
-                    
-                  </form>
-                        
-                  <hr>
-                  
-                  <div class="text-center">
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- Login Content -->
-  <script src="../js/jquery-1.11.2.min.js"></script>
-  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="../vendor/jquery-easing/jquery.easing.min.js"></script>
-  <script src="../js/ruang-admin.min.js"></script>
-  <script src="../js/plugins.min.js"></script>
-</body>
-
-</html>
-<script type="text/javascript">
-  $(document).ready(function() {
-  $('button').click(function(){
-    $('#overlay').fadeIn().delay(2000).fadeOut();
-  });
-});
-
-
-
-</script>
-
-    <script>
-            const imageInput = document.getElementById("imageInput");
-            const imagePreview = document.getElementById("imagePreview");
-
-            imageInput.addEventListener("change", function(event) {
-                const file = event.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = function(e) {
-                        imagePreview.src = e.target.result;
-                        imagePreview.style.display = "block";
-                    };
-                    reader.readAsDataURL(file);
-                } else {
-                    imagePreview.src = "#";
-                    imagePreview.style.display = "none";
-                }
-            });
-          </script>
-<style type="text/css">
-  #overlay {
-  background: #ffffff;
-  color: #666666;
-  position: fixed;
-  height: 100%;
-  width: 100%;
-  z-index: 5000;
-  top: 0;
-  left: 0;
-  float: left;
-  text-align: center;
-  padding-top: 25%;
-  opacity: .80;
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100%;
+    background: url('12.jpg') no-repeat center center fixed; 
+    background-size: cover;
+    color: #00e5ff;
+    overflow-x: hidden;
+    position: relative;
 }
 
-.spinner {
-    margin: 0 auto;
-    height: 64px;
-    width: 64px;
-    animation: rotate 0.8s infinite linear;
-    border: 5px solid firebrick;
-    border-right-color: transparent;
-    border-radius: 50%;
+ body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: -1;
 }
-@keyframes rotate {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
+
+.navbar {
+    background: rgba(28,28,46,0.8);
+    backdrop-filter: blur(10px);
+    padding: 15px 30px;
+    border-bottom: 1px solid #00e5ff;
+    z-index: 10;
+    position: relative;
+}
+
+.navbar-brand { color: #ff00ff; font-weight: 700; font-size: 1.5rem; }
+.navbar a { color: #00e5ff; margin-right: 20px; font-weight: 500; transition: 0.2s; text-shadow: 0 0 5px #00e5ff; }
+.navbar a:hover { color: #ff00ff; text-shadow: 0 0 10px #ff00ff; }
+.username { color: #00ff99; font-weight: 500; text-shadow: 0 0 5px #00ff99; }
+
+/* Hero Section */
+.hero {
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ff00ff;
+    padding: 0 20px;
+    text-shadow: 0 0 10px #ff00ff;
+    z-index: 5;
+    position: relative;
+}
+.hero h1 { font-size: 3rem; margin-bottom: 20px; }
+.hero p { font-size: 1.2rem; margin-bottom: 30px; }
+.hero .btn-primary {
+    padding: 10px 25px;
+    font-size: 1.1rem;
+    background: #ff00ff;
+    color: #121212;
+    box-shadow: 0 0 10px #ff00ff;
+}
+.hero .btn-primary:hover { background: #ff33ff; box-shadow: 0 0 20px #ff33ff; }
+
+/* Sections */
+section { padding: 60px 0; position: relative; z-index: 5; }
+section h2, section h3 { color: #00e5ff; text-shadow: 0 0 5px #00e5ff; }
+section p { color: #99fffc; }
+
+ .card {
+    background: rgba(28,28,46,0.75);
+    border: 1px solid #00e5ff;
+    border-radius: 12px;
+    color: #00e5ff;
+    box-shadow: 0 0 10px #00e5ff;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #ff00ff;
+}
+.btn-primary { background: #ff00ff; border: none; color: #121212; font-weight: 600; box-shadow: 0 0 10px #ff00ff; }
+.btn-primary:hover { background: #ff33ff; box-shadow: 0 0 20px #ff33ff; }
+
+.concert-img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+
+@media(max-width:768px){
+    .hero h1 { font-size: 2rem; }
+    .hero p { font-size: 1rem; }
+    .navbar a { font-size: 14px; margin-right: 10px; }
 }
 </style>
+</head>
+<body>
+ <nav class="navbar fixed-top d-flex justify-content-between">
+    <div class="d-flex align-items-center">
+        <span class="navbar-brand">AMP'D</span>
+        <a href="#">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#concerts">Concerts</a>
+        <a href="my_tickets.php">My Tickets</a>
+        <a href="payment.php">Payment</a>
+    </div>
+    <div class="d-flex align-items-center">
+        <span class="username">Welcome, <?php echo $username; ?></span>
+        <a href="../logout.php" class="ms-3 text-danger">Logout</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Feel the Music Live</h1>
+    <p>Discover and book your favorite concerts instantly with AMP'D</p>
+    <a href="#concerts" class="btn btn-primary">Book Tickets Now</a>
+</section>
+
+ <section id="about" class="container text-center">
+    <h2>About Us</h2>
+    <p>AMP'D brings you closer to live music experiences with seamless ticket booking and exclusive concert info. Join thousands of music lovers!</p>
+</section>
+
+<!-- Upcoming Concerts Section -->
+<section id="concerts" class="container">
+    <h3 class="text-center mb-4">Upcoming Concerts</h3>
+    <div class="row g-4">
+        <?php
+        try {
+            $stmt = $conn->query("SELECT * FROM concerts ORDER BY date ASC, time ASC LIMIT 6");
+            if ($stmt->rowCount() > 0) {
+                while ($concert = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                    $imgPath = "../uploads/" . htmlspecialchars($concert['banner']);
+                    $date = date("F j, Y", strtotime($concert['date']));
+                    $time = date("g:i A", strtotime($concert['time']));
+                    echo '
+                    <div class="col-md-4 col-sm-6">
+                        <div class="card p-2">
+                            <img src="'.$imgPath.'" class="concert-img mb-2" alt="Concert Banner">
+                            <div class="p-2">
+                                <h5 class="mb-1">'.htmlspecialchars($concert['title']).'</h5>
+                                <p class="text-muted mb-1">'.htmlspecialchars($concert['artist']).'</p>
+                                <p class="mb-1"><i class="bi bi-geo-alt"></i> '.htmlspecialchars($concert['venue']).'</p>
+                                <p class="mb-1"><i class="bi bi-calendar-event"></i> '.$date.' at '.$time.'</p>
+                                <a href="payment.php?id='.$concert['id'].'" class="btn btn-sm btn-primary w-100">Book Now</a>
+                            </div>
+                        </div>
+                    </div>';
+                }
+            } else {
+                echo '<p class="text-center text-light">No concerts available right now.</p>';
+            }
+        } catch (PDOException $e) {
+            echo '<p class="text-danger text-center">Error loading concerts.</p>';
+        }
+        ?>
+    </div>
+</section>
+
+</body>
+</html>
