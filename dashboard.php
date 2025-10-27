@@ -55,8 +55,26 @@ $chart_data = rtrim($chart_data, ", ");
             <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
             <ol class="breadcrumb">
               <li class="breadcrumb-item"><a href="./">Home</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
-            </ol>
+              <li class="breadcrumb-item active" aria-current="          <!-- Facebook Dashboard Link -->
+          <div class="row mb-3">
+            <div class="col-12">
+              <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                      <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Social Media</div>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800">Facebook Dashboard</div>
+                      <p class="text-muted mb-0">Manage your Facebook presence and analytics</p>
+                    </div>
+                    <div class="col-auto">
+                      <a href="facebook_dashboard.php" class="btn btn-primary">
+                        <i class="fab fa-facebook me-2"></i>Open Facebook Dashboard
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="row mb-3">
@@ -75,6 +93,9 @@ $chart_data = rtrim($chart_data, ", ");
                       <i class="fa fa-shopping-bag fa-2x text-primary"></i>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>       </div>
                 </div>
               </div>
             </div>
